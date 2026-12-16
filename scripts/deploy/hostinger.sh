@@ -22,6 +22,7 @@ rsync -az -e "$SSH" server/mailing.php "$SKREED_SSH:skreed-api/mailing.php"
 if [ -f server/wallpapers/index.json ]; then rsync -az --delete -e "$SSH" server/wallpapers/ "$SKREED_SSH:skreed-api/wallpapers/"
 else echo 'WARNING: server/wallpapers/ is empty: the quiz email goes without its wallpapers (scripts/quiz/prepare-wallpapers.mjs)'; fi
 # /office/ on the server is not part of this site: internal pages are uploaded there from their own repository
-# (docs/DEPLOY-HOSTINGER.md, "The office folder"). Excluded, so --delete leaves it alone.
-rsync -az --delete --exclude '.well-known' --exclude '/office/' -e "$SSH" dist/ "$SKREED_SSH:$ROOT/public_html/"
+# (docs/DEPLOY-HOSTINGER.md, "The office folder"). /studio/ is the Skreed Studio, deployed from kamalesansam/skreed-studio
+# (docs/DEPLOY-HOSTINGER.md, "The studio folder"). Both excluded, so --delete leaves them alone.
+rsync -az --delete --exclude '.well-known' --exclude '/office/' --exclude '/studio/' -e "$SSH" dist/ "$SKREED_SSH:$ROOT/public_html/"
 echo "Deployed to https://skreed.shop"
