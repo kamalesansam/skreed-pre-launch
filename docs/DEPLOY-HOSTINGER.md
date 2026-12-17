@@ -58,3 +58,7 @@ Still open: what the launch offer is (Sam will send it). skreed.in forwarding to
 `scripts/deploy/hostinger.sh` uploads the site with `rsync --delete`, which removes everything on the server that is not in `dist/`. `--exclude '/office/'` keeps that folder out of it. Do not remove the exclude, and do not create a page or a route called `office` in this site.
 
 The folder cannot be listed: the site's `.htaccess` sets `Options -Indexes` for everything under `public_html`.
+
+## The studio folder
+
+`public_html/studio/` on the server is the Skreed Studio (https://skreed.shop/studio/), a case configurator built and deployed from its own repository, `kamalesansam/skreed-studio`, by GitHub Actions on every merge to its `main`. It is not part of this site. `--exclude '/studio/'` keeps the `rsync --delete` above from removing it. Do not remove the exclude, and do not create a page or a route called `studio` in this site.
